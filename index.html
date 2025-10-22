@@ -1,0 +1,471 @@
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>吴定都 ❤️ 杨正羽 | 情侣空间</title>
+  <!-- 外部资源使用稳定CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4A90E2', // 柔和蓝
+            secondary: '#9B59B6', // 柔和紫
+            accent: '#FF6B8B', // 柔和粉
+            dark: '#1A1A2E',
+            light: '#2A2F4F',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+            'heart-beat': 'heart-beat 1.5s ease-in-out infinite',
+            'scale-in': 'scaleIn 0.5s ease-out forwards',
+            'swing': 'swing 3s ease-in-out infinite',
+            'pulse-scale': 'pulseScale 3s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            glow: {
+              '0%': { filter: 'brightness(1) drop-shadow(0 0 5px rgba(74, 144, 226, 0.7))' },
+              '100%': { filter: 'brightness(1.2) drop-shadow(0 0 20px rgba(74, 144, 226, 0.9))' },
+            },
+            'heart-beat': {
+              '0%': { transform: 'scale(1)' },
+              '14%': { transform: 'scale(1.1)' },
+              '28%': { transform: 'scale(1)' },
+              '42%': { transform: 'scale(1.15)' },
+              '70%': { transform: 'scale(1)' },
+            },
+            scaleIn: {
+              '0%': { transform: 'scale(0)' },
+              '70%': { transform: 'scale(1.1)' },
+              '100%': { transform: 'scale(1)' },
+            },
+            swing: {
+              '0%, 100%': { transform: 'rotate(-3deg)' },
+              '50%': { transform: 'rotate(3deg)' },
+            },
+            pulseScale: {
+              '0%, 100%': { transform: 'scale(1)' },
+              '50%': { transform: 'scale(1.05)' },
+            }
+          },
+          boxShadow: {
+            'neon': '0 0 5px #4A90E2, 0 0 10px #4A90E2, 0 0 15px #4A90E2',
+            'neon-pink': '0 0 5px #FF6B8B, 0 0 10px #FF6B8B, 0 0 15px #FF6B8B',
+          }
+        },
+      }
+    }
+  </script>
+  
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', sans-serif;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #2A2F4F 0%, #1A1A2E 50%, #16213E 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+    
+    /* 修复初始显示问题：确保内容默认可见 */
+    .reveal {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+    
+    /* 粒子背景 */
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+    
+    /* 浪漫元素容器 */
+    #romantic-elements {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    /* 漂浮爱心等元素 */
+    .floating-heart, .heart-balloon, .cupid-arrow, .love-rain, .love-phrase, .click-heart {
+      position: absolute;
+      pointer-events: none;
+    }
+    
+    .floating-heart { color: #FF6B8B; animation: float 6s ease-in-out infinite; }
+    .heart-balloon { color: #4A90E2; animation: float 15s ease-in-out infinite; }
+    .click-heart { color: #FF6B8B; }
+    
+    /* 玻璃态效果 */
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    }
+    
+    /* 新拟态效果 */
+    .neuro-effect {
+      box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2), -5px -5px 10px rgba(255, 255, 255, 0.05);
+    }
+    
+    .neuro-effect-inset {
+      box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.2), inset -5px -5px 10px rgba(255, 255, 255, 0.05);
+    }
+    
+    /* 霓虹边框 */
+    .neon-border { box-shadow: 0 0 5px #4A90E2, 0 0 10px #4A90E2; }
+    .neon-border-pink { box-shadow: 0 0 5px #FF6B8B, 0 0 10px #FF6B8B; }
+    
+    /* 爱心动画 */
+    .heart { animation: heart-beat 1.5s ease-in-out infinite; }
+    
+    /* 渐变文字 */
+    .gradient-text {
+      background: linear-gradient(90deg, #4A90E2, #FF6B8B);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    /* 留言样式 */
+    .message {
+      animation: scaleIn 0.5s ease-out forwards;
+      margin-bottom: 8px;
+    }
+    
+    .message:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* 情话卡片翻转 */
+    .quote-card { perspective: 1500px; height: 160px; }
+    .quote-card-inner { transition: transform 0.8s; transform-style: preserve-3d; height: 100%; }
+    .quote-card:hover .quote-card-inner { transform: rotateY(180deg); }
+    .quote-card-front, .quote-card-back {
+      backface-visibility: hidden;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+    .quote-card-back { transform: rotateY(180deg); }
+    
+    /* 计时数字动画 */
+    .timer-number.change {
+      animation: scaleIn 0.3s ease-out;
+      color: #FF6B8B;
+    }
+  </style>
+</head>
+<body>
+  <!-- 浪漫元素容器 -->
+  <div id="romantic-elements"></div>
+  
+  <!-- 粒子背景 (若加载失败不影响主体显示) -->
+  <div id="particles-js"></div>
+  
+  <!-- 主容器 -->
+  <div class="container mx-auto px-4 py-8 max-w-6xl relative z-20">
+    <!-- 顶部标题 -->
+    <header class="text-center mb-8 mt-4 reveal">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4 gradient-text animate-glow">
+        <i class="fa fa-heart heart text-accent"></i>
+        吴定都 ❤️ 杨正羽
+        <i class="fa fa-heart heart text-accent"></i>
+      </h1>
+      <p class="text-xl text-primary">欢迎来到二人世界</p>
+    </header>
+    
+    <!-- 主要内容区 -->
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- 左侧内容 -->
+      <div class="space-y-6">
+        <!-- 情侣形象 (使用稳定图片链接) -->
+        <div class="relative reveal">
+          <div class="glass-effect rounded-2xl p-4 overflow-hidden neuro-effect animate-pulse-scale">
+            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/352e2301891a43d6a272a3ccf5282987~tplv-a9rns2rl98-image.image?rcl=20251021213619B4D11FE966FBC0E47FE3&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1761658580&amp;x-signature=ndxLyKcEYePfISKb8fj8gLWknGo%3D" alt="情侣形象" class="w-full h-auto rounded-xl" style="animation: float 6s ease-in-out infinite;">
+          </div>
+          <div class="absolute -top-4 -right-4 w-16 h-16 rounded-full bg-primary/20 neon-border"></div>
+          <div class="absolute -bottom-4 -left-4 w-20 h-20 rounded-full bg-accent/20 neon-border-pink"></div>
+        </div>
+        
+        <!-- 爱情宣言 -->
+        <div class="glass-effect rounded-2xl p-6 neuro-effect reveal">
+          <h2 class="text-2xl font-bold text-accent mb-4 flex items-center animate-swing">
+            <i class="fa fa-heart mr-2"></i> 爱情宣言
+          </h2>
+          <p class="text-white text-center italic text-lg">
+            "世界很大，幸福很小，有你刚刚好。<br>
+            往后余生，风雪是你，平淡是你。"
+          </p>
+        </div>
+      </div>
+      
+      <!-- 右侧内容 -->
+      <div class="space-y-6">
+        <!-- 计时卡片 -->
+        <div class="glass-effect rounded-2xl p-4 neuro-effect reveal">
+          <h2 class="text-2xl font-bold text-primary mb-4 flex items-center">
+            <i class="fa fa-clock mr-2"></i> 我们认识的时间
+          </h2>
+          <div id="timer" class="grid grid-cols-4 gap-4 text-center">
+            <div class="glass-effect rounded-xl p-4 neuro-effect-inset">
+              <span id="days" class="block text-3xl font-bold text-white timer-number">0</span>
+              <span class="text-sm text-primary">天</span>
+            </div>
+            <div class="glass-effect rounded-xl p-4 neuro-effect-inset">
+              <span id="hours" class="block text-3xl font-bold text-white timer-number">0</span>
+              <span class="text-sm text-primary">时</span>
+            </div>
+            <div class="glass-effect rounded-xl p-4 neuro-effect-inset">
+              <span id="minutes" class="block text-3xl font-bold text-white timer-number">0</span>
+              <span class="text-sm text-primary">分</span>
+            </div>
+            <div class="glass-effect rounded-xl p-4 neuro-effect-inset">
+              <span id="seconds" class="block text-3xl font-bold text-white timer-number">0</span>
+              <span class="text-sm text-primary">秒</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 情话卡片 -->
+        <div class="glass-effect quote-card reveal">
+          <div class="quote-card-inner">
+            <div class="quote-card-front glass-effect rounded-2xl p-4 neuro-effect flex flex-col justify-center items-center">
+              <h2 class="text-xl font-bold text-primary mb-3">
+                <i class="fa fa-comment-dots mr-2"></i> 今日情话
+              </h2>
+              <p id="love-quote" class="text-white text-center italic">你是我生命中最美的意外。</p>
+            </div>
+            <div class="quote-card-back glass-effect rounded-2xl p-4 neuro-effect flex flex-col justify-center items-center">
+              <h2 class="text-xl font-bold text-accent mb-3">
+                <i class="fa fa-heart mr-2"></i> 爱的宣言
+              </h2>
+              <p id="love-declaration" class="text-white text-center italic">吴定都永远爱杨正羽！</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 留言板 -->
+        <div class="glass-effect rounded-2xl p-4 neuro-effect reveal">
+          <h2 class="text-2xl font-bold text-primary mb-4">
+            <i class="fa fa-book mr-2"></i> 爱情留言板
+          </h2>
+          <div id="messages-container" class="max-h-48 overflow-y-auto pr-2 space-y-3 mb-3">
+            <!-- 留言将在这里显示 -->
+          </div>
+          
+          <div class="flex flex-col space-y-2">
+            <div class="flex justify-center space-x-4">
+              <button id="male-btn" class="glass-effect rounded-full p-2 text-primary hover:bg-primary/20 active">
+                <i class="fa fa-mars mr-1"></i> 吴定都
+              </button>
+              <button id="female-btn" class="glass-effect rounded-full p-2 text-accent hover:bg-accent/20">
+                <i class="fa fa-venus mr-1"></i> 杨正羽
+              </button>
+            </div>
+            <div class="flex space-x-2">
+              <input type="text" id="message-input" placeholder="输入想对彼此说的话..." class="flex-1 bg-dark/50 border border-primary/30 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-primary">
+              <button id="send-message" class="bg-primary hover:bg-secondary text-white font-bold py-2 px-4 rounded-lg">
+                <i class="fa fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    
+    <!-- 爱情里程碑 -->
+    <div class="mt-12 glass-effect rounded-2xl p-6 neuro-effect reveal">
+      <h2 class="text-2xl font-bold text-accent mb-6 text-center">
+        <i class="fa fa-flag-checkered mr-2"></i> 我们的爱情里程碑
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-effect rounded-xl p-4 text-center hover:neon-border transition-all">
+          <div class="text-4xl text-primary mb-2"><i class="fa fa-heart"></i></div>
+          <h3 class="font-bold text-white mb-1">初次相遇</h3>
+          <p class="text-sm text-white/70">2025年7月19日</p>
+        </div>
+        <div class="glass-effect rounded-xl p-4 text-center hover:neon-border-pink transition-all">
+          <div class="text-4xl text-accent mb-2"><i class="fa fa-glass"></i></div>
+          <h3 class="font-bold text-white mb-1">第一次约会</h3>
+          <p class="text-sm text-white/70">即将到来</p>
+        </div>
+        <div class="glass-effect rounded-xl p-4 text-center hover:neon-border transition-all">
+          <div class="text-4xl text-primary mb-2"><i class="fa fa-calendar"></i></div>
+          <h3 class="font-bold text-white mb-1">第一个纪念日</h3>
+          <p class="text-sm text-white/70">即将到来</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 底部信息 -->
+    <footer class="mt-16 text-center text-white/50 text-sm mb-16 reveal">
+      <p>© 2025 吴定都 ❤️ 杨正羽 | 情侣空间</p>
+    </footer>
+  </div>
+  
+  <!-- 音乐播放器 -->
+  <div class="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-50">
+    <div class="glass-effect rounded-full p-3 neuro-effect hover:neon-border transition-all">
+      <i class="fa fa-music text-primary text-xl"></i>
+    </div>
+  </div>
+  
+  <!-- 背景音乐 (使用稳定链接) -->
+  <audio id="background-music" src="梦中的婚礼.mp3" loop="" autoplay=""></audio>
+   
+  <!-- 粒子库 (添加加载失败处理) -->
+  <script>
+    // 尝试加载粒子库，失败则不启用粒子背景
+    function loadParticlesJS() {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js';
+      script.onload = function() {
+        if (window.particlesJS) {
+          particlesJS('particles-js', {
+            "particles": {
+              "number": {"value": 50},
+              "color": {"value": ["#4A90E2", "#FF6B8B"]},
+              "shape": {"type": "circle"},
+              "opacity": {"value": 0.5},
+              "line_linked": {"enable": true, "color": "#4A90E2"}
+            }
+          });
+        }
+      };
+      document.head.appendChild(script);
+    }
+    loadParticlesJS();
+  </script>
+  
+  <script>
+    // 初始化功能（简化逻辑，确保基础功能可用）
+    document.addEventListener('DOMContentLoaded', function() {
+      // 计时器功能
+      function startTimer() {
+        const loveDate = new Date(2025, 6, 19, 0, 20, 0);
+        function updateTimer() {
+          const now = new Date();
+          const diff = now - loveDate;
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+          
+          document.getElementById('days').textContent = days;
+          document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+          document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+          document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+      }
+      startTimer();
+      
+      // 留言板功能
+      function initMessageBoard() {
+        const messagesContainer = document.getElementById('messages-container');
+        const messageInput = document.getElementById('message-input');
+        const sendButton = document.getElementById('send-message');
+        const maleBtn = document.getElementById('male-btn');
+        const femaleBtn = document.getElementById('female-btn');
+        
+        let currentSender = '吴定都';
+        maleBtn.addEventListener('click', () => { currentSender = '吴定都'; maleBtn.classList.add('active'); femaleBtn.classList.remove('active'); });
+        femaleBtn.addEventListener('click', () => { currentSender = '杨正羽'; femaleBtn.classList.add('active'); maleBtn.classList.remove('active'); });
+        
+        let messages = JSON.parse(localStorage.getItem('loveMessages')) || [];
+        function renderMessages() {
+          messagesContainer.innerHTML = '';
+          messages.forEach((msg, i) => {
+            const cls = msg.sender === '吴定都' ? 'text-primary' : 'text-accent';
+            const icon = msg.sender === '吴定都' ? 'fa-mars' : 'fa-venus';
+            messagesContainer.innerHTML += `
+              <div class="message glass-effect rounded-xl p-3">
+                <div class="flex justify-between">
+                  <div><i class="fa ${icon} ${cls}"></i> <span class="${cls} font-bold">${msg.sender}</span></div>
+                  <span class="text-xs text-white/50">${new Date(msg.timestamp).toLocaleString()}</span>
+                </div>
+                <p class="text-white mt-2">${msg.text}</p>
+                <button class="delete-btn text-xs text-white/50" data-i="${i}">删除</button>
+              </div>
+            `;
+          });
+          document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              messages.splice(btn.dataset.i, 1);
+              localStorage.setItem('loveMessages', JSON.stringify(messages));
+              renderMessages();
+            });
+          });
+        }
+        renderMessages();
+        
+        sendButton.addEventListener('click', () => {
+          const text = messageInput.value.trim();
+          if (text) {
+            messages.push({ sender: currentSender, text, timestamp: Date.now() });
+            localStorage.setItem('loveMessages', JSON.stringify(messages));
+            renderMessages();
+            messageInput.value = '';
+          }
+        });
+        messageInput.addEventListener('keypress', (e) => e.key === 'Enter' && sendButton.click());
+      }
+      initMessageBoard();
+      
+      // 音乐控制
+      const audio = document.getElementById('background-music');
+      document.querySelector('.fixed .fa-music').parentElement.addEventListener('click', function() {
+        if (audio.paused) {
+          audio.play();
+          this.querySelector('i').className = 'fa fa-music text-primary text-xl';
+        } else {
+          audio.pause();
+          this.querySelector('i').className = 'fa fa-volume-off text-primary text-xl';
+        }
+      });
+      
+      // 简单的漂浮爱心效果（确保不影响主体显示）
+      function createFloatingHearts() {
+        const container = document.getElementById('romantic-elements');
+        setInterval(() => {
+          const heart = document.createElement('div');
+          heart.className = 'floating-heart';
+          heart.innerHTML = '<i class="fa fa-heart"></i>';
+          heart.style.fontSize = `${Math.random() * 20 + 10}px`;
+          heart.style.left = `${Math.random() * 100}%`;
+          heart.style.top = '-50px';
+          heart.style.opacity = Math.random() * 0.7 + 0.3;
+          container.appendChild(heart);
+          
+          // 自动移除
+          setTimeout(() => heart.remove(), 6000);
+        }, 3000);
+      }
+      createFloatingHearts();
+    });
+  </script>
+</body></html>
